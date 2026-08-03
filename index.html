@@ -306,12 +306,14 @@ h2{
 }
 .modal-close:hover{border-color:var(--ink-muted);color:var(--ink)}
 .modal-img-wrap{
-  overflow-y:auto;flex:1;
+  overflow:auto;flex:1;
   background:var(--surface);
   display:flex;align-items:center;justify-content:center;
   min-height:260px;
 }
-.modal-img-wrap img{width:100%;height:auto;display:block}
+.modal-img-wrap img{width:100%;height:auto;display:block;cursor:zoom-in;transition:transform 0.2s ease;transform-origin:center top}
+.modal-img-wrap.zoomed{align-items:flex-start;justify-content:flex-start}
+.modal-img-wrap.zoomed img{cursor:zoom-out;transform:scale(2);width:100%;max-width:none}
 .modal-placeholder{
   color:var(--ink-faint);text-align:center;
   padding:4rem 2rem;display:flex;flex-direction:column;
@@ -392,7 +394,8 @@ footer{
   display:flex;align-items:center;justify-content:space-between;
   color:var(--ink-faint);font-size:0.78rem;
 }
-.footer-logo{font-family:var(--serif);color:var(--ink-muted);font-size:0.95rem}
+.footer-logo{font-family:var(--serif);color:var(--ink-muted);font-size:0.95rem;text-decoration:none;transition:color 0.2s}
+.footer-logo:hover{color:var(--accent)}
 
 /* ANIMATIONS */
 @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
@@ -412,13 +415,30 @@ footer{
   .contact-inner{grid-template-columns:1fr;gap:3rem}
   footer{flex-direction:column;gap:0.5rem;text-align:center;padding:1.5rem}
 }
+@media(max-width:600px){
+  nav{padding:0 1rem;height:56px}
+  .nav-logo{font-size:1rem}
+  .nav-cta{padding:0.45rem 0.9rem;font-size:0.72rem}
+  .hero{padding:2.5rem 1rem}
+  h1{font-size:clamp(2.1rem,8vw,2.6rem)}
+  .hero-sub{font-size:0.95rem}
+  .hero-actions{gap:0.75rem}
+  section{padding:3rem 1rem}
+  .work-grid,.services-grid{grid-template-columns:1fr}
+  .exp-bar{grid-template-columns:1fr}
+  .accent-box{padding:1rem 1.3rem;font-size:1.6rem}
+  .contact-form input,.contact-form textarea{font-size:16px}
+  .modal-box{width:96%;max-height:88vh}
+  .modal-header{padding:0.8rem 1rem}
+  .modal-title{font-size:1rem}
+}
 </style>
 </head>
 <body>
 
 <!-- NAVIGATION -->
 <nav>
-  <a class="nav-logo" href="#">Jefferson Soriano</a>
+  <a class="nav-logo" href="index.html">JS Web Development</a>
   <ul class="nav-links">
     <li><a href="#work">Work</a></li>
     <li><a href="portfolio.html">Portfolio</a></li>
@@ -489,98 +509,98 @@ footer{
       <div class="work-title">SuperPowers HQ</div>
       <p class="work-desc">Custom WordPress site built with Elementor, focused on conversion-oriented layout and clean visual hierarchy for a coaching brand.</p>
       <div class="work-tags"><span class="work-tag">WordPress</span><span class="work-tag">Elementor</span><span class="work-tag">SEO</span></div>
-      <div class="work-card-footer"><button class="view-project-btn" data-title="SuperPowers HQ" data-image="images/superpowers-hq.jpg">View Project →</button></div>
+      <div class="work-card-footer"><button class="view-project-btn" data-title="SuperPowers HQ" data-image="https://pub-647539f760e244708e48cbad4cf819a5.r2.dev/Superpowers-Executive-Assistants.png">View Project →</button></div>
     </div>
     <div class="work-card">
       <div class="work-niche">Therapist / Health</div>
       <div class="work-title">Carl Wells Therapist</div>
       <p class="work-desc">Calming, accessible website design for a licensed therapist — optimized for local search and appointment booking integrations.</p>
       <div class="work-tags"><span class="work-tag">WordPress</span><span class="work-tag">Elementor</span><span class="work-tag">Local SEO</span></div>
-      <div class="work-card-footer"><button class="view-project-btn" data-title="Carl Wells Therapist" data-image="images/carl-wells.jpg">View Project →</button></div>
+      <div class="work-card-footer"><button class="view-project-btn" data-title="Carl Wells Therapist" data-image="https://pub-647539f760e244708e48cbad4cf819a5.r2.dev/Carl-Wells-Orange-County-Therapist.jpg">View Project →</button></div>
     </div>
     <div class="work-card">
       <div class="work-niche">Legal / Law Firm</div>
       <div class="work-title">Brent Caldwell Injury Attorneys</div>
       <p class="work-desc">High-trust design for a personal injury law firm with strong calls-to-action, mobile-first layout, and performance optimization.</p>
       <div class="work-tags"><span class="work-tag">WordPress</span><span class="work-tag">Elementor</span><span class="work-tag">CRO</span></div>
-      <div class="work-card-footer"><button class="view-project-btn" data-title="Brent Caldwell Injury Attorneys" data-image="images/brent-caldwell.jpg">View Project →</button></div>
+      <div class="work-card-footer"><button class="view-project-btn" data-title="Brent Caldwell Injury Attorneys" data-image="https://pub-647539f760e244708e48cbad4cf819a5.r2.dev/Brent%20Caldwell%20Injury%20Attorneys.png">View Project →</button></div>
     </div>
     <div class="work-card">
       <div class="work-niche">Mortgage / Finance</div>
       <div class="work-title">Cape Coral Mortgage</div>
       <p class="work-desc">Conversion-focused landing pages for a mortgage broker, integrated with lead capture forms and automated follow-up workflows.</p>
       <div class="work-tags"><span class="work-tag">WordPress</span><span class="work-tag">GoHighLevel</span><span class="work-tag">Email Automation</span></div>
-      <div class="work-card-footer"><button class="view-project-btn" data-title="Cape Coral Mortgage" data-image="images/cape-coral-mortgage.jpg">View Project →</button></div>
+      <div class="work-card-footer"><button class="view-project-btn" data-title="Cape Coral Mortgage" data-image="https://pub-647539f760e244708e48cbad4cf819a5.r2.dev/Cape-Coral-Mortgage.png">View Project →</button></div>
     </div>
     <div class="work-card">
       <div class="work-niche">Transport / Logistics</div>
       <div class="work-title">AME Transportation</div>
       <p class="work-desc">Professional service site for a transportation company — fast-loading, structured data markup, and Google Analytics configuration.</p>
       <div class="work-tags"><span class="work-tag">WordPress</span><span class="work-tag">Elementor</span><span class="work-tag">Analytics</span></div>
-      <div class="work-card-footer"><button class="view-project-btn" data-title="AME Transportation" data-image="images/ame-transportation.jpg">View Project →</button></div>
+      <div class="work-card-footer"><button class="view-project-btn" data-title="AME Transportation" data-image="https://pub-647539f760e244708e48cbad4cf819a5.r2.dev/AME%20Transportation.png">View Project →</button></div>
     </div>
     <div class="work-card">
       <div class="work-niche">Dental / Healthcare</div>
       <div class="work-title">Smile Clinic Slovensko</div>
       <p class="work-desc">Premium dental clinic website for a Slovak practice offering permanent teeth with a lifetime guarantee. Multilingual-ready, trust-focused design with clear service pages and patient journey flows.</p>
       <div class="work-tags"><span class="work-tag">WordPress</span><span class="work-tag">Elementor</span><span class="work-tag">Multilingual</span><span class="work-tag">Healthcare</span></div>
-      <div class="work-card-footer"><button class="view-project-btn" data-title="Smile Clinic Slovensko" data-image="images/smile-clinic.jpg">View Project →</button></div>
+      <div class="work-card-footer"><button class="view-project-btn" data-title="Smile Clinic Slovensko" data-image="https://pub-647539f760e244708e48cbad4cf819a5.r2.dev/Smile-Clinic.png">View Project →</button></div>
     </div>
     <div class="work-card">
       <div class="work-niche">Global Healthcare Directory</div>
       <div class="work-title">GCR – Global Clinic Rating</div>
       <p class="work-desc">Worldwide hospital and clinic rating platform built with static HTML/CSS/JS. Custom directory architecture, advanced filtering, international clinic profiles, and structured data markup for global SEO reach.</p>
       <div class="work-tags"><span class="work-tag">HTML/CSS/JS</span><span class="work-tag">Static Site</span><span class="work-tag">SEO</span><span class="work-tag">Directory</span></div>
-      <div class="work-card-footer"><button class="view-project-btn" data-title="GCR – Global Clinic Rating" data-image="images/gcr.jpg">View Project →</button></div>
+      <div class="work-card-footer"><button class="view-project-btn" data-title="GCR – Global Clinic Rating" data-image="https://pub-647539f760e244708e48cbad4cf819a5.r2.dev/GCR-Global-Clinic-Rating.png">View Project →</button></div>
     </div>
     <div class="work-card">
       <div class="work-niche">Luxury Transport</div>
       <div class="work-title">A1 Mr Limo Cleveland</div>
       <p class="work-desc">Location-specific site for a premium limo service in Cleveland — service area pages, fleet showcase, and local SEO targeting corporate and event-based clientele.</p>
       <div class="work-tags"><span class="work-tag">WordPress</span><span class="work-tag">Elementor</span><span class="work-tag">Local SEO</span></div>
-      <div class="work-card-footer"><button class="view-project-btn" data-title="A1 Mr Limo Cleveland" data-image="images/a1-mr-limo-cleveland.jpg">View Project →</button></div>
+      <div class="work-card-footer"><button class="view-project-btn" data-title="A1 Mr Limo Cleveland" data-image="https://pub-647539f760e244708e48cbad4cf819a5.r2.dev/A1-Mr-Limo-Cleveland.png">View Project →</button></div>
     </div>
     <div class="work-card">
       <div class="work-niche">Media / Production</div>
       <div class="work-title">Coconut Telegraph Productions</div>
       <p class="work-desc">Creative production company website with portfolio showcase, project reel integration, and a brand identity that captures the studio's distinctive coastal character.</p>
       <div class="work-tags"><span class="work-tag">WordPress</span><span class="work-tag">Elementor</span><span class="work-tag">Portfolio</span></div>
-      <div class="work-card-footer"><button class="view-project-btn" data-title="Coconut Telegraph Productions" data-image="images/coconut-telegraph.jpg">View Project →</button></div>
+      <div class="work-card-footer"><button class="view-project-btn" data-title="Coconut Telegraph Productions" data-image="https://pub-647539f760e244708e48cbad4cf819a5.r2.dev/Coconut-Telegraph-Productions.png">View Project →</button></div>
     </div>
     <div class="work-card">
       <div class="work-niche">Transport / Shuttle</div>
       <div class="work-title">Key West Shuttle</div>
       <p class="work-desc">Shuttle service site for a Key West operator — online booking integration, route and schedule pages, and local SEO built to capture tourist and transfer traffic.</p>
       <div class="work-tags"><span class="work-tag">WordPress</span><span class="work-tag">Elementor</span><span class="work-tag">Booking</span></div>
-      <div class="work-card-footer"><button class="view-project-btn" data-title="Key West Shuttle" data-image="images/key-west-shuttle.jpg">View Project →</button></div>
+      <div class="work-card-footer"><button class="view-project-btn" data-title="Key West Shuttle" data-image="https://pub-647539f760e244708e48cbad4cf819a5.r2.dev/Key-West-Shuttle.png">View Project →</button></div>
     </div>
     <div class="work-card">
       <div class="work-niche">AI / Consulting</div>
       <div class="work-title">Applied AI Consultants</div>
       <p class="work-desc">Professional website for an AI consultancy — clear service positioning, thought-leadership content, and lead capture designed to attract enterprise clients exploring AI adoption.</p>
       <div class="work-tags"><span class="work-tag">WordPress</span><span class="work-tag">Elementor</span><span class="work-tag">SEO</span></div>
-      <div class="work-card-footer"><button class="view-project-btn" data-title="Applied AI Consultants" data-image="images/applied-ai-consultants.jpg">View Project →</button></div>
+      <div class="work-card-footer"><button class="view-project-btn" data-title="Applied AI Consultants" data-image="https://pub-647539f760e244708e48cbad4cf819a5.r2.dev/Applied-AI-Consultants.jpg">View Project →</button></div>
     </div>
     <div class="work-card">
       <div class="work-niche">Health / Wellness</div>
       <div class="work-title">Connie Siu</div>
       <p class="work-desc">Personal brand site for a health and wellness practitioner — clean layout, service pages, and booking integration built to establish credibility and convert visitors into clients.</p>
       <div class="work-tags"><span class="work-tag">WordPress</span><span class="work-tag">Elementor</span><span class="work-tag">Booking</span></div>
-      <div class="work-card-footer"><button class="view-project-btn" data-title="Connie Siu" data-image="images/connie-siu.jpg">View Project →</button></div>
+      <div class="work-card-footer"><button class="view-project-btn" data-title="Connie Siu" data-image="https://pub-647539f760e244708e48cbad4cf819a5.r2.dev/Connie-Siu.jpg">View Project →</button></div>
     </div>
     <div class="work-card">
       <div class="work-niche">Medical / Healthcare</div>
       <div class="work-title">Dr Adel Bark</div>
       <p class="work-desc">Medical professional website with patient-focused design, service and specialty pages, appointment booking, and trust-building credentials for a practising physician.</p>
       <div class="work-tags"><span class="work-tag">WordPress</span><span class="work-tag">Elementor</span><span class="work-tag">Healthcare</span></div>
-      <div class="work-card-footer"><button class="view-project-btn" data-title="Dr Adel Bark" data-image="images/dr-adel-bark.jpg">View Project →</button></div>
+      <div class="work-card-footer"><button class="view-project-btn" data-title="Dr Adel Bark" data-image="https://pub-647539f760e244708e48cbad4cf819a5.r2.dev/Dr-Adel-Bark.jpg">View Project →</button></div>
     </div>
     <div class="work-card">
       <div class="work-niche">Logistics / Transport</div>
       <div class="work-title">YBOR Logistics</div>
       <p class="work-desc">Modern logistics company site with service capability pages, quote request forms, and structured data — built to project reliability and win B2B freight contracts.</p>
       <div class="work-tags"><span class="work-tag">WordPress</span><span class="work-tag">Elementor</span><span class="work-tag">SEO</span></div>
-      <div class="work-card-footer"><button class="view-project-btn" data-title="YBOR Logistics" data-image="images/ybor-logistics.jpg">View Project →</button></div>
+      <div class="work-card-footer"><button class="view-project-btn" data-title="YBOR Logistics" data-image="https://pub-647539f760e244708e48cbad4cf819a5.r2.dev/YBOR-Logistics.jpg">View Project →</button></div>
     </div>
   </div>
   <div style="margin-top:2.5rem;text-align:center">
@@ -722,7 +742,7 @@ footer{
 
 <!-- FOOTER -->
 <footer>
-  <span class="footer-logo">Jefferson Soriano</span>
+  <a class="footer-logo" href="index.html">JS Web Development</a>
   <span>© 2026 · WordPress Developer · Philippines</span>
 </footer>
 
@@ -738,6 +758,7 @@ function handleSubmit(e) {
 const modal = document.getElementById('project-modal');
 const modalTitle = document.getElementById('modal-title');
 const modalImg = document.getElementById('modal-img');
+const modalImgWrap = document.getElementById('modal-img-wrap');
 const modalPlaceholder = document.getElementById('modal-placeholder');
 const modalClose = document.getElementById('modal-close');
 
@@ -746,6 +767,7 @@ document.querySelectorAll('.view-project-btn').forEach(btn => {
     const title = btn.dataset.title;
     const img = btn.dataset.image;
     modalTitle.textContent = title;
+    modalImgWrap.classList.remove('zoomed');
     if (img) {
       modalImg.src = img;
       modalImg.alt = title;
@@ -761,8 +783,13 @@ document.querySelectorAll('.view-project-btn').forEach(btn => {
   });
 });
 
+modalImg.addEventListener('click', () => {
+  modalImgWrap.classList.toggle('zoomed');
+});
+
 function closeModal() {
   modal.classList.remove('active');
+  modalImgWrap.classList.remove('zoomed');
   document.body.style.overflow = '';
   setTimeout(() => { modalImg.src = ''; }, 300);
 }
@@ -779,7 +806,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal()
       <button class="modal-close" id="modal-close">✕</button>
     </div>
     <div class="modal-img-wrap" id="modal-img-wrap">
-      <img id="modal-img" src="" alt="" style="display:none">
+      <img id="modal-img" src="" alt="" title="Click to zoom" style="display:none">
       <div class="modal-placeholder" id="modal-placeholder" style="display:flex">
         <span class="modal-placeholder-tag">Image Coming Soon</span>
         <p style="font-size:0.82rem;color:var(--ink-faint)">Add your screenshot to the <code style="font-size:0.8rem;color:var(--accent-mid)">images/</code> folder</p>
