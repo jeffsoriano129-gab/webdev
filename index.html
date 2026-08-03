@@ -308,12 +308,10 @@ h2{
 .modal-img-wrap{
   overflow:auto;flex:1;
   background:var(--surface);
-  display:flex;align-items:center;justify-content:center;
+  display:flex;align-items:flex-start;justify-content:center;
   min-height:260px;
 }
-.modal-img-wrap img{width:100%;height:auto;display:block;cursor:zoom-in;transition:transform 0.2s ease;transform-origin:center top}
-.modal-img-wrap.zoomed{align-items:flex-start;justify-content:flex-start}
-.modal-img-wrap.zoomed img{cursor:zoom-out;transform:scale(2);width:100%;max-width:none}
+.modal-img-wrap img{width:100%;height:auto;display:block}
 .modal-placeholder{
   color:var(--ink-faint);text-align:center;
   padding:4rem 2rem;display:flex;flex-direction:column;
@@ -756,7 +754,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const modal = document.getElementById('project-modal');
   const modalTitle = document.getElementById('modal-title');
   const modalImg = document.getElementById('modal-img');
-  const modalImgWrap = document.getElementById('modal-img-wrap');
   const modalPlaceholder = document.getElementById('modal-placeholder');
   const modalClose = document.getElementById('modal-close');
 
@@ -765,7 +762,6 @@ document.addEventListener('DOMContentLoaded', () => {
       const title = btn.dataset.title;
       const img = btn.dataset.image;
       modalTitle.textContent = title;
-      modalImgWrap.classList.remove('zoomed');
       if (img) {
         modalImg.src = img;
         modalImg.alt = title;
@@ -781,13 +777,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  modalImg.addEventListener('click', () => {
-    modalImgWrap.classList.toggle('zoomed');
-  });
-
   function closeModal() {
     modal.classList.remove('active');
-    modalImgWrap.classList.remove('zoomed');
     document.body.style.overflow = '';
     setTimeout(() => { modalImg.src = ''; }, 300);
   }
@@ -805,7 +796,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <button class="modal-close" id="modal-close">✕</button>
     </div>
     <div class="modal-img-wrap" id="modal-img-wrap">
-      <img id="modal-img" src="" alt="" title="Click to zoom" style="display:none">
+      <img id="modal-img" src="" alt="" style="display:none">
       <div class="modal-placeholder" id="modal-placeholder" style="display:flex">
         <span class="modal-placeholder-tag">Image Coming Soon</span>
         <p style="font-size:0.82rem;color:var(--ink-faint)">Add your screenshot to the <code style="font-size:0.8rem;color:var(--accent-mid)">images/</code> folder</p>
