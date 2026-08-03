@@ -94,7 +94,7 @@ nav{
 .hero-tag::before{content:'';width:6px;height:6px;background:var(--accent-mid);border-radius:50%;flex-shrink:0}
 h1{
   font-family:var(--serif);
-  font-size:clamp(2.8rem,5vw,4.2rem);
+  font-size:80px;
   line-height:1.08;
   letter-spacing:-0.02em;
   margin-bottom:1.5rem;
@@ -213,8 +213,8 @@ h2{
   background:var(--surface-alt);
   display:flex;align-items:center;justify-content:center;
   font-family:var(--serif);font-size:6rem;color:var(--border);
-  /* Replace with: background-image:url('your-photo.jpg'); background-size:cover; background-position:center; */
 }
+.about-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .accent-box{
   position:absolute;bottom:-1rem;right:-1rem;
   background:var(--accent);color:var(--white);
@@ -408,6 +408,7 @@ footer{
   .nav-links{display:none}
   .hero{grid-template-columns:1fr;padding:3rem 1.5rem;min-height:auto;gap:2.5rem}
   .hero::before{display:none}
+  h1{font-size:56px}
   section{padding:4rem 1.5rem}
   .about-grid{grid-template-columns:1fr;gap:3rem}
   .about-img-wrap{max-width:400px}
@@ -420,7 +421,7 @@ footer{
   .nav-logo{font-size:1rem}
   .nav-cta{padding:0.45rem 0.9rem;font-size:0.72rem}
   .hero{padding:2.5rem 1rem}
-  h1{font-size:clamp(2.1rem,8vw,2.6rem)}
+  h1{font-size:clamp(2.1rem,10vw,2.6rem)}
   .hero-sub{font-size:0.95rem}
   .hero-actions{gap:0.75rem}
   section{padding:3rem 1rem}
@@ -440,11 +441,11 @@ footer{
 <nav>
   <a class="nav-logo" href="index.html">JS Web Development</a>
   <ul class="nav-links">
-    <li><a href="#work">Work</a></li>
+    <li><a href="index.html#work">Work</a></li>
     <li><a href="portfolio.html">Portfolio</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#services">Services</a></li>
-    <li><a href="#contact">Contact</a></li>
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#services">Services</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
   </ul>
   <a class="nav-cta" href="mailto:jeffsoriano129@gmail.com">Hire Me</a>
 </nav>
@@ -453,7 +454,7 @@ footer{
 <section class="hero" id="home">
   <div class="hero-text">
     <div class="hero-tag">Available for freelance work</div>
-    <h1>Web<br><em>Developer</em><br>&amp; Designer</h1>
+    <h1>Web <em>Developer</em><br>&amp; Designer</h1>
     <p class="hero-sub">15+ years building fast, SEO-optimized websites that convert — WordPress or static HTML, CMS or code-first, whatever best fits the project and budget.</p>
     <div class="hero-actions">
       <a class="btn-primary" href="#work">View My Work</a>
@@ -613,11 +614,7 @@ footer{
   <div class="about-grid">
     <div class="about-img-wrap">
       <div class="about-img-placeholder">
-        <!-- 
-          TO ADD YOUR PHOTO: Replace the div below with:
-          <img src="your-photo.jpg" alt="Jefferson Soriano" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
-        -->
-        <div class="about-img-inner">JS</div>
+        <img class="about-photo" src="https://pub-0ad734e16c6e4b9083861efedef42f08.r2.dev/Jeff%20S..png" alt="Jefferson Soriano">
       </div>
       <div class="accent-box">
         15+<small>Years Experience</small>
