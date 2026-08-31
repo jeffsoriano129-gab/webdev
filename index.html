@@ -383,7 +383,10 @@ h2{
   align-self:flex-start;
 }
 .contact-form button:hover{background:var(--accent-mid);transform:translateY(-1px)}
+.contact-form button:disabled{opacity:0.6;cursor:not-allowed;transform:none}
+.hp-field{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 #form-msg{font-size:0.82rem;color:var(--accent-mid);display:none;margin-top:0.25rem}
+#form-msg.error{color:#e07a5f}
 
 /* FOOTER */
 footer{
@@ -726,12 +729,14 @@ footer{
       </div>
     </div>
     <form class="contact-form" onsubmit="handleSubmit(event)">
+      <input type="hidden" name="access_key" value="3f2dfd4c-89bc-4209-a327-f644a73ee80e">
+      <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" title="Leave unchecked">
       <input type="text" name="name" placeholder="Your name" required>
       <input type="email" name="email" placeholder="Your email" required>
       <input type="text" name="subject" placeholder="Subject">
-      <textarea name="message" rows="5" placeholder="Tell me about your project…"></textarea>
+      <textarea name="message" rows="5" placeholder="Tell me about your project…" required></textarea>
       <button type="submit">Send Message →</button>
-      <div id="form-msg">Thanks! I'll get back to you shortly.</div>
+      <div id="form-msg"></div>
     </form>
   </div>
 </section>
@@ -743,11 +748,37 @@ footer{
 </footer>
 
 <script>
-function handleSubmit(e) {
+async function handleSubmit(e) {
   e.preventDefault();
-  document.getElementById('form-msg').style.display = 'block';
-  e.target.reset();
-  setTimeout(function() { document.getElementById('form-msg').style.display = 'none'; }, 5000);
+  const form = e.target;
+  const btn = form.querySelector('button[type="submit"]');
+  const msg = document.getElementById('form-msg');
+  const originalBtnText = btn.textContent;
+
+  btn.disabled = true;
+  btn.textContent = 'Sending…';
+
+  try {
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(Object.fromEntries(new FormData(form)))
+    });
+    const data = await res.json();
+    if (!data.success) throw new Error(data.message || 'Submission failed');
+
+    msg.textContent = "Thanks! I'll get back to you shortly.";
+    msg.classList.remove('error');
+    form.reset();
+  } catch (err) {
+    msg.textContent = "Something went wrong — please email me directly at jeffsoriano129@gmail.com.";
+    msg.classList.add('error');
+  } finally {
+    msg.style.display = 'block';
+    btn.disabled = false;
+    btn.textContent = originalBtnText;
+    setTimeout(function() { msg.style.display = 'none'; }, 6000);
+  }
 }
 
 // Modal
