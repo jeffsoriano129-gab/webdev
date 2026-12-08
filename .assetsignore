@@ -3,3 +3,6 @@
 .gitignore
 .assetsignore
 wrangler.jsonc
+
+# Blog is paused: keep the files in the repo but do not deploy them
+blog
