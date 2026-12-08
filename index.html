@@ -1,13 +1,64 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jefferson Soriano – WordPress Developer</title>
-<meta name="description" content="Experienced WordPress Developer with 15+ years building fast, SEO-optimized websites that convert.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freelance WordPress Developer for Australia, UK &amp; Europe</title>
+<meta name="description" content="Freelance WordPress and static website developer with 15+ years’ experience. Fast, SEO-optimised sites for businesses in Australia, the UK and Europe.">
+<link rel="canonical" href="https://webdev.jeffsoriano129.workers.dev/">
+<meta name="theme-color" content="#12110d">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jefferson Soriano Web Development">
+<meta property="og:title" content="Freelance WordPress Developer for Australia, UK &amp; Europe">
+<meta property="og:description" content="Freelance WordPress and static website developer with 15+ years’ experience. Fast, SEO-optimised sites for businesses in Australia, the UK and Europe.">
+<meta property="og:url" content="https://webdev.jeffsoriano129.workers.dev/">
+<meta property="og:image" content="https://webdev.jeffsoriano129.workers.dev/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jefferson Soriano Web Development – WordPress and static websites">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Freelance WordPress Developer for Australia, UK &amp; Europe">
+<meta name="twitter:description" content="Freelance WordPress and static website developer with 15+ years’ experience. Fast, SEO-optimised sites for businesses in Australia, the UK and Europe.">
+<meta name="twitter:image" content="https://webdev.jeffsoriano129.workers.dev/images/og-image.jpg">
+<link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dm-serif-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://webdev.jeffsoriano129.workers.dev/#business",
+      "name": "Jefferson Soriano Web Development",
+      "url": "https://webdev.jeffsoriano129.workers.dev/",
+      "image": "https://webdev.jeffsoriano129.workers.dev/images/og-image.jpg",
+      "email": "jeffsoriano129@gmail.com",
+      "telephone": "+639395418958",
+      "areaServed": ["Australia", "United Kingdom", "Ireland", "Germany", "Netherlands", "Slovakia", "European Union"],
+      "serviceType": ["WordPress development", "Static website development", "Website speed optimisation", "SEO", "WooCommerce development"],
+      "knowsLanguage": "en",
+      "founder": {
+        "@type": "Person",
+        "@id": "https://webdev.jeffsoriano129.workers.dev/#jefferson",
+        "name": "Jefferson Soriano",
+        "jobTitle": "Web Developer",
+        "url": "https://webdev.jeffsoriano129.workers.dev/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://webdev.jeffsoriano129.workers.dev/" }
+      ]
+    }
+  ]
+}
+</script>
 <style>
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:300 600;font-display:swap;src:url('/fonts/dm-sans-latin.woff2') format('woff2')}
+@font-face{font-family:'DM Serif Display';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/dm-serif-display-latin.woff2') format('woff2')}
+@font-face{font-family:'DM Serif Display';font-style:italic;font-weight:400;font-display:swap;src:url('/fonts/dm-serif-display-italic-latin.woff2') format('woff2')}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
   --ink:#ede8df;
@@ -200,9 +251,34 @@ h2{
   padding:0.22rem 0.6rem;border-radius:2px;
 }
 
+
+/* PROJECT PREVIEW THUMBNAILS */
+.card-preview{
+  display:block;width:100%;height:190px;margin-bottom:1.25rem;
+  border:1px solid var(--border);border-radius:3px;overflow:hidden;
+  background:var(--surface-alt);cursor:zoom-in;padding:0;
+}
+.card-preview img{
+  display:block;width:100%;height:auto;min-height:100%;object-fit:cover;object-position:top;
+  transform:translateY(0);transition:transform 3.5s ease;
+}
+.card-preview:hover img,.card-preview:focus-visible img{transform:translateY(calc(-100% + 190px))}
+@media(prefers-reduced-motion:reduce){.card-preview img{transition:none}}
+
+/* SKILL GROUPS */
+.skill-groups{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem 2rem;margin-top:1.8rem;padding-top:1.8rem;border-top:1px solid var(--border)}
+.skill-group-title{font-size:0.7rem;font-weight:500;letter-spacing:0.09em;text-transform:uppercase;color:var(--accent);margin-bottom:0.55rem}
+.testimonial{margin:1.8rem 0 0;padding:1.3rem 1.5rem;background:var(--surface-alt);border-left:3px solid var(--accent-mid);border-radius:2px}
+.testimonial p{font-size:0.92rem;margin-bottom:0.6rem !important}
+.testimonial ul{list-style:none;display:flex;flex-wrap:wrap;gap:0.4rem 1.2rem;font-size:0.8rem;color:var(--ink-muted);margin-bottom:0.6rem}
+.testimonial ul li::before{content:'✓ ';color:var(--accent)}
+.testimonial cite{font-style:normal;font-size:0.78rem;color:var(--ink-faint)}
+.testimonial cite a{color:var(--accent);text-decoration:none}
+@media(max-width:600px){.skill-groups{grid-template-columns:1fr}}
+
 /* ABOUT */
-.about-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:5rem;align-items:center}
-.about-img-wrap{position:relative}
+.about-grid{display:grid;grid-template-columns:300px 1fr;gap:4.5rem;align-items:start}
+.about-img-wrap{position:relative;max-width:300px}
 .about-img-placeholder{
   width:100%;padding-bottom:120%;
   border-radius:4px;
@@ -218,8 +294,8 @@ h2{
 .accent-box{
   position:absolute;bottom:-1rem;right:-1rem;
   background:var(--accent);color:var(--white);
-  padding:1.2rem 1.6rem;border-radius:2px;
-  font-family:var(--serif);font-size:2rem;line-height:1.05;
+  padding:0.9rem 1.2rem;border-radius:2px;
+  font-family:var(--serif);font-size:1.6rem;line-height:1.05;
   z-index:1;
 }
 .accent-box small{display:block;font-family:var(--sans);font-size:0.68rem;letter-spacing:0.07em;text-transform:uppercase;opacity:0.72;margin-top:0.25rem}
@@ -397,6 +473,8 @@ footer{
 }
 .footer-logo{font-family:var(--serif);color:var(--ink-muted);font-size:0.95rem;text-decoration:none;transition:color 0.2s}
 .footer-logo:hover{color:var(--accent)}
+.footer-link{color:var(--ink-muted);text-decoration:none;transition:color 0.2s}
+.footer-link:hover{color:var(--accent)}
 
 /* ANIMATIONS */
 @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
@@ -412,7 +490,7 @@ footer{
   h1{font-size:56px}
   section{padding:4rem 1.5rem}
   .about-grid{grid-template-columns:1fr;gap:3rem}
-  .about-img-wrap{max-width:400px}
+  .about-img-wrap{max-width:240px}
   .exp-bar{grid-template-columns:1fr 1fr}
   .services-grid{grid-template-columns:repeat(2,1fr)}
   .contact-inner{grid-template-columns:1fr;gap:3rem}
@@ -441,13 +519,13 @@ footer{
 
 <!-- NAVIGATION -->
 <nav>
-  <a class="nav-logo" href="index.html">JS Web Development</a>
+  <a class="nav-logo" href="/">JS Web Development</a>
   <ul class="nav-links">
-    <li><a href="index.html#work">Work</a></li>
-    <li><a href="portfolio.html">Portfolio</a></li>
-    <li><a href="index.html#about">About</a></li>
-    <li><a href="index.html#services">Services</a></li>
-    <li><a href="index.html#contact">Contact</a></li>
+    <li><a href="/#work">Work</a></li>
+    <li><a href="/portfolio">Portfolio</a></li>
+    <li><a href="/#about">About</a></li>
+    <li><a href="/#services">Services</a></li>
+    <li><a href="/#contact">Contact</a></li>
   </ul>
   <a class="nav-cta" href="mailto:jeffsoriano129@gmail.com">Hire Me</a>
 </nav>
@@ -457,7 +535,7 @@ footer{
   <div class="hero-text">
     <div class="hero-tag">Available for freelance work</div>
     <h1>Web <em>Developer</em><br>&amp; Designer</h1>
-    <p class="hero-sub">15+ years building fast, SEO-optimized websites that convert — WordPress or static HTML, CMS or code-first, whatever best fits the project and budget.</p>
+    <p class="hero-sub">15+ years building fast, SEO-optimised websites that convert — WordPress or static HTML, CMS or code-first, whatever best fits the project and budget.</p>
     <div class="hero-actions">
       <a class="btn-primary" href="#work">View My Work</a>
       <a class="btn-ghost" href="#contact">Get in Touch →</a>
@@ -481,13 +559,16 @@ footer{
     <div class="stat-card" style="flex-direction:column;align-items:flex-start;gap:0.75rem">
       <div style="font-size:0.72rem;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;color:var(--ink-muted)">Core skills</div>
       <div class="skills-row">
+        <span class="skill-pill">WordPress</span>
         <span class="skill-pill">Elementor</span>
         <span class="skill-pill">Divi</span>
         <span class="skill-pill">WooCommerce</span>
-        <span class="skill-pill">Static HTML/CSS/JS</span>
+        <span class="skill-pill">HTML &amp; CSS</span>
+        <span class="skill-pill">JavaScript</span>
         <span class="skill-pill">Git / GitHub</span>
         <span class="skill-pill">Cloudflare Pages</span>
-        <span class="skill-pill">On-Page SEO</span>
+        <span class="skill-pill">On-Page &amp; Local SEO</span>
+        <span class="skill-pill">CRO</span>
         <span class="skill-pill">Email Marketing</span>
         <span class="skill-pill">GoHighLevel</span>
         <span class="skill-pill">API Integration</span>
@@ -517,14 +598,14 @@ footer{
     <div class="work-card">
       <div class="work-niche">Therapist / Health</div>
       <div class="work-title">Carl Wells Therapist</div>
-      <p class="work-desc">Calming, accessible website design for a licensed therapist — optimized for local search and appointment booking integrations.</p>
+      <p class="work-desc">Calming, accessible website design for a licensed therapist — optimised for local search and appointment booking integrations.</p>
       <div class="work-tags"><span class="work-tag">WordPress</span><span class="work-tag">Elementor</span><span class="work-tag">Local SEO</span></div>
       <div class="work-card-footer"><button class="view-project-btn" data-title="Carl Wells Therapist" data-image="https://pub-647539f760e244708e48cbad4cf819a5.r2.dev/Carl-Wells-Orange-County-Therapist.jpg">View Project →</button></div>
     </div>
     <div class="work-card">
       <div class="work-niche">Legal / Law Firm</div>
       <div class="work-title">Brent Caldwell Injury Attorneys</div>
-      <p class="work-desc">High-trust design for a personal injury law firm with strong calls-to-action, mobile-first layout, and performance optimization.</p>
+      <p class="work-desc">High-trust design for a personal injury law firm with strong calls-to-action, mobile-first layout, and performance optimisation.</p>
       <div class="work-tags"><span class="work-tag">WordPress</span><span class="work-tag">Elementor</span><span class="work-tag">CRO</span></div>
       <div class="work-card-footer"><button class="view-project-btn" data-title="Brent Caldwell Injury Attorneys" data-image="https://pub-647539f760e244708e48cbad4cf819a5.r2.dev/Brent%20Caldwell%20Injury%20Attorneys.png">View Project →</button></div>
     </div>
@@ -607,7 +688,7 @@ footer{
     </div>
   </div>
   <div style="margin-top:2.5rem;text-align:center">
-    <a href="portfolio.html" style="display:inline-flex;align-items:center;gap:0.5rem;font-size:0.85rem;font-weight:500;letter-spacing:0.04em;text-transform:uppercase;color:var(--accent);text-decoration:none;border-bottom:1.5px solid var(--accent-mid);padding-bottom:2px;transition:opacity 0.2s" onmouseover="this.style.opacity='.7'" onmouseout="this.style.opacity='1'">View More Projects →</a>
+    <a href="/portfolio" style="display:inline-flex;align-items:center;gap:0.5rem;font-size:0.85rem;font-weight:500;letter-spacing:0.04em;text-transform:uppercase;color:var(--accent);text-decoration:none;border-bottom:1.5px solid var(--accent-mid);padding-bottom:2px;transition:opacity 0.2s" onmouseover="this.style.opacity='.7'" onmouseout="this.style.opacity='1'">View More Projects →</a>
   </div>
 </section>
 
@@ -616,7 +697,7 @@ footer{
   <div class="about-grid">
     <div class="about-img-wrap">
       <div class="about-img-placeholder">
-        <img class="about-photo" src="https://pub-0ad734e16c6e4b9083861efedef42f08.r2.dev/Jeff%20S..png" alt="Jefferson Soriano">
+        <img class="about-photo" src="https://pub-0ad734e16c6e4b9083861efedef42f08.r2.dev/Jeff%20S..png" alt="Portrait of Jefferson Soriano, freelance WordPress and web developer" width="1024" height="1376" loading="lazy" decoding="async">
       </div>
       <div class="accent-box">
         15+<small>Years Experience</small>
@@ -625,9 +706,33 @@ footer{
     <div class="about-text">
       <div class="section-label">About Me</div>
       <h2>The Developer Behind the Sites</h2>
-      <p>I'm Jefferson Soriano, a WordPress developer based in the Philippines with over 15 years of hands-on experience. I started out building landing pages with OptimizePress, then grew into full site development across Elementor, Divi, and premium ThemeForest themes.</p>
+      <p>I'm Jefferson Soriano, a freelance web developer based in Davao City, Philippines, with more than 15 years of experience as a virtual assistant and web developer — including building WordPress and HTML websites for agencies and their clients. I started out building landing pages with OptimizePress, then grew into full site development across Elementor, Divi, and premium ThemeForest themes.</p>
       <p>Beyond design and development, I handle SEO, site performance, backups, security hardening, email marketing automation, and domain &amp; hosting management — so you get a reliable partner, not just a developer.</p>
       <p>Not every project needs WordPress. When a lightweight, fast, zero-hosting-cost site is the smarter call, I build with static HTML/CSS/JS, manage code through Git/GitHub, and deploy via Cloudflare Pages — giving clients a modern JAMstack setup without the CMS overhead.</p>
+      <p>Work with me directly — one point of contact from the first call to launch, with clear pricing and a site that's responsive by default and fully yours to control.</p>
+      <div class="skill-groups">
+        <div>
+          <div class="skill-group-title">Builders &amp; CMS</div>
+          <div class="skills-row"><span class="skill-pill">WordPress</span><span class="skill-pill">Elementor</span><span class="skill-pill">Divi</span><span class="skill-pill">WooCommerce</span></div>
+        </div>
+        <div>
+          <div class="skill-group-title">Code &amp; Hosting</div>
+          <div class="skills-row"><span class="skill-pill">HTML &amp; CSS</span><span class="skill-pill">JavaScript</span><span class="skill-pill">Git / GitHub</span><span class="skill-pill">Cloudflare Pages</span></div>
+        </div>
+        <div>
+          <div class="skill-group-title">SEO &amp; Growth</div>
+          <div class="skills-row"><span class="skill-pill">Local SEO</span><span class="skill-pill">Structured Data</span><span class="skill-pill">CRO</span><span class="skill-pill">Analytics</span><span class="skill-pill">Accessibility</span></div>
+        </div>
+        <div>
+          <div class="skill-group-title">Integrations</div>
+          <div class="skills-row"><span class="skill-pill">GoHighLevel</span><span class="skill-pill">CRM</span><span class="skill-pill">Booking</span><span class="skill-pill">Forms</span><span class="skill-pill">Multilingual</span></div>
+        </div>
+      </div>
+      <blockquote class="testimonial">
+        <p>&ldquo;A year of ongoing WordPress work.&rdquo;</p>
+        <ul><li>Quick to respond and easy to work with</li><li>Fits in seamlessly with existing teams</li></ul>
+        <cite>— Daniel Coulton Shaw, Co-Founder, GCR.org / EternalTeeth.com · <a href="https://www.linkedin.com/in/jefferson-soriano/" target="_blank" rel="noopener">LinkedIn recommendation</a></cite>
+      </blockquote>
     </div>
   </div>
   <div class="exp-bar">
@@ -676,8 +781,8 @@ footer{
       <p class="service-desc">Full-site builds using Elementor, Divi, or premium ThemeForest themes — responsive, fast, and tailored to your brand.</p>
     </div>
     <div class="service-card">
-      <div class="service-name">SEO Optimization</div>
-      <p class="service-desc">On-page and off-page SEO using Ahrefs — keyword strategy, meta optimization, backlink building, and search ranking growth.</p>
+      <div class="service-name">SEO Optimisation</div>
+      <p class="service-desc">On-page and off-page SEO using Ahrefs — keyword strategy, meta optimisation, backlink building, and search ranking growth.</p>
     </div>
     <div class="service-card">
       <div class="service-name">Email Marketing &amp; Automation</div>
@@ -685,7 +790,7 @@ footer{
     </div>
     <div class="service-card">
       <div class="service-name">WooCommerce &amp; Payments</div>
-      <p class="service-desc">eCommerce builds with product catalogs, payment gateways (Stripe, Authorize.net), shipping setup, and performance tuning.</p>
+      <p class="service-desc">eCommerce builds with product catalogues, payment gateways (Stripe, Authorize.net), shipping setup, and performance tuning.</p>
     </div>
     <div class="service-card">
       <div class="service-name">Maintenance &amp; Security</div>
@@ -743,8 +848,9 @@ footer{
 
 <!-- FOOTER -->
 <footer>
-  <a class="footer-logo" href="index.html">JS Web Development</a>
-  <span>© 2026 · WordPress Developer · Philippines</span>
+  <a class="footer-logo" href="/">JS Web Development</a>
+  <span>Working with businesses in Australia, the UK and Europe</span>
+  <span><a class="footer-link" href="/blog/">Blog</a> · © 2026 · WordPress Developer · Philippines</span>
 </footer>
 
 <script>
@@ -788,6 +894,24 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalImg = document.getElementById('modal-img');
   const modalPlaceholder = document.getElementById('modal-placeholder');
   const modalClose = document.getElementById('modal-close');
+
+
+  // Screenshot previews on project cards (hover scrolls, click opens full screenshot)
+  document.querySelectorAll('.view-project-btn[data-image]').forEach(btn => {
+    const src = btn.dataset.image;
+    const card = btn.closest('.work-card');
+    if (!src || !card) return;
+    const prev = document.createElement('button');
+    prev.type = 'button';
+    prev.className = 'card-preview';
+    prev.setAttribute('aria-label', 'View full screenshot of ' + btn.dataset.title);
+    const im = document.createElement('img');
+    im.src = src; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async';
+    im.onerror = () => prev.remove();
+    prev.appendChild(im);
+    prev.addEventListener('click', () => btn.click());
+    card.insertBefore(prev, card.firstChild);
+  });
 
   document.querySelectorAll('.view-project-btn').forEach(btn => {
     btn.addEventListener('click', () => {

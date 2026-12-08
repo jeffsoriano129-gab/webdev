@@ -1,0 +1,5 @@
+# Files Wrangler must not upload as public static assets
+.git
+.gitignore
+.assetsignore
+wrangler.jsonc
